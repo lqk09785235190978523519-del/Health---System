@@ -1,0 +1,29 @@
+{
+  "Files": [
+    {
+      "Id": "E:\\DOAN\\AppointmentsAPI\\AppointmentsAPI\\wwwroot\\result-images\\81beb096-443d-4ef7-809a-db6c65beb9bf_MYSQL.png",
+      "PackagePath": "staticwebassets\\result-images\\81beb096-443d-4ef7-809a-db6c65beb9bf_MYSQL.png"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.AppointmentsAPI.Microsoft.AspNetCore.StaticWebAssetEndpoints.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssetEndpoints.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.AppointmentsAPI.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.build.AppointmentsAPI.props",
+      "PackagePath": "build\\AppointmentsAPI.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildMultiTargeting.AppointmentsAPI.props",
+      "PackagePath": "buildMultiTargeting\\AppointmentsAPI.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildTransitive.AppointmentsAPI.props",
+      "PackagePath": "buildTransitive\\AppointmentsAPI.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

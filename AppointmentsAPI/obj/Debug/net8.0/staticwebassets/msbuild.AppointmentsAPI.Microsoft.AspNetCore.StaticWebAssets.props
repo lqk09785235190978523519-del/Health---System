@@ -1,0 +1,22 @@
+﻿<Project>
+  <ItemGroup>
+    <StaticWebAsset Include="$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\result-images\81beb096-443d-4ef7-809a-db6c65beb9bf_MYSQL.png'))">
+      <SourceType>Package</SourceType>
+      <SourceId>AppointmentsAPI</SourceId>
+      <ContentRoot>$(MSBuildThisFileDirectory)..\staticwebassets\</ContentRoot>
+      <BasePath>_content/AppointmentsAPI</BasePath>
+      <RelativePath>result-images/81beb096-443d-4ef7-809a-db6c65beb9bf_MYSQL.png</RelativePath>
+      <AssetKind>All</AssetKind>
+      <AssetMode>All</AssetMode>
+      <AssetRole>Primary</AssetRole>
+      <RelatedAsset></RelatedAsset>
+      <AssetTraitName></AssetTraitName>
+      <AssetTraitValue></AssetTraitValue>
+      <Fingerprint>il87kf622w</Fingerprint>
+      <Integrity>RjfOWrMP6dJ50zeZZbTCn0jizNwToDWaREnNihWiaBE=</Integrity>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\result-images\81beb096-443d-4ef7-809a-db6c65beb9bf_MYSQL.png'))</OriginalItemSpec>
+    </StaticWebAsset>
+  </ItemGroup>
+</Project>

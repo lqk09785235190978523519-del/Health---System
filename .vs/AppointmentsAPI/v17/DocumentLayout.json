@@ -1,0 +1,390 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\DACN2025\\AppointmentsAPI\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{1DBAE502-9E55-4D1A-8B93-2E2299604BF7}|AppointmentsAPI\\AppointmentsAPI.csproj|d:\\dacn2025\\appointmentsapi\\appointmentsapi\\controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1DBAE502-9E55-4D1A-8B93-2E2299604BF7}|AppointmentsAPI\\AppointmentsAPI.csproj|solutionrelative:appointmentsapi\\controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1DBAE502-9E55-4D1A-8B93-2E2299604BF7}|AppointmentsAPI\\AppointmentsAPI.csproj|d:\\dacn2025\\appointmentsapi\\appointmentsapi\\services\\emailservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1DBAE502-9E55-4D1A-8B93-2E2299604BF7}|AppointmentsAPI\\AppointmentsAPI.csproj|solutionrelative:appointmentsapi\\services\\emailservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1DBAE502-9E55-4D1A-8B93-2E2299604BF7}|AppointmentsAPI\\AppointmentsAPI.csproj|d:\\dacn2025\\appointmentsapi\\appointmentsapi\\controllers\\healthrecordscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1DBAE502-9E55-4D1A-8B93-2E2299604BF7}|AppointmentsAPI\\AppointmentsAPI.csproj|solutionrelative:appointmentsapi\\controllers\\healthrecordscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1DBAE502-9E55-4D1A-8B93-2E2299604BF7}|AppointmentsAPI\\AppointmentsAPI.csproj|d:\\dacn2025\\appointmentsapi\\appointmentsapi\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1DBAE502-9E55-4D1A-8B93-2E2299604BF7}|AppointmentsAPI\\AppointmentsAPI.csproj|solutionrelative:appointmentsapi\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1DBAE502-9E55-4D1A-8B93-2E2299604BF7}|AppointmentsAPI\\AppointmentsAPI.csproj|d:\\dacn2025\\appointmentsapi\\appointmentsapi\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{1DBAE502-9E55-4D1A-8B93-2E2299604BF7}|AppointmentsAPI\\AppointmentsAPI.csproj|solutionrelative:appointmentsapi\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1DBAE502-9E55-4D1A-8B93-2E2299604BF7}|AppointmentsAPI\\AppointmentsAPI.csproj|d:\\dacn2025\\appointmentsapi\\appointmentsapi\\mode\\loginrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1DBAE502-9E55-4D1A-8B93-2E2299604BF7}|AppointmentsAPI\\AppointmentsAPI.csproj|solutionrelative:appointmentsapi\\mode\\loginrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1DBAE502-9E55-4D1A-8B93-2E2299604BF7}|AppointmentsAPI\\AppointmentsAPI.csproj|d:\\dacn2025\\appointmentsapi\\appointmentsapi\\mode\\verifypasswordrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1DBAE502-9E55-4D1A-8B93-2E2299604BF7}|AppointmentsAPI\\AppointmentsAPI.csproj|solutionrelative:appointmentsapi\\mode\\verifypasswordrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1DBAE502-9E55-4D1A-8B93-2E2299604BF7}|AppointmentsAPI\\AppointmentsAPI.csproj|d:\\dacn2025\\appointmentsapi\\appointmentsapi\\mode\\sendotprequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1DBAE502-9E55-4D1A-8B93-2E2299604BF7}|AppointmentsAPI\\AppointmentsAPI.csproj|solutionrelative:appointmentsapi\\mode\\sendotprequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1DBAE502-9E55-4D1A-8B93-2E2299604BF7}|AppointmentsAPI\\AppointmentsAPI.csproj|d:\\dacn2025\\appointmentsapi\\appointmentsapi\\mode\\verifyotprequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1DBAE502-9E55-4D1A-8B93-2E2299604BF7}|AppointmentsAPI\\AppointmentsAPI.csproj|solutionrelative:appointmentsapi\\mode\\verifyotprequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1DBAE502-9E55-4D1A-8B93-2E2299604BF7}|AppointmentsAPI\\AppointmentsAPI.csproj|d:\\dacn2025\\appointmentsapi\\appointmentsapi\\mode\\changepasswordrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1DBAE502-9E55-4D1A-8B93-2E2299604BF7}|AppointmentsAPI\\AppointmentsAPI.csproj|solutionrelative:appointmentsapi\\mode\\changepasswordrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1DBAE502-9E55-4D1A-8B93-2E2299604BF7}|AppointmentsAPI\\AppointmentsAPI.csproj|d:\\dacn2025\\appointmentsapi\\appointmentsapi\\mode\\registerrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1DBAE502-9E55-4D1A-8B93-2E2299604BF7}|AppointmentsAPI\\AppointmentsAPI.csproj|solutionrelative:appointmentsapi\\mode\\registerrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1DBAE502-9E55-4D1A-8B93-2E2299604BF7}|AppointmentsAPI\\AppointmentsAPI.csproj|d:\\dacn2025\\appointmentsapi\\appointmentsapi\\mode\\visitrecord.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1DBAE502-9E55-4D1A-8B93-2E2299604BF7}|AppointmentsAPI\\AppointmentsAPI.csproj|solutionrelative:appointmentsapi\\mode\\visitrecord.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1DBAE502-9E55-4D1A-8B93-2E2299604BF7}|AppointmentsAPI\\AppointmentsAPI.csproj|d:\\dacn2025\\appointmentsapi\\appointmentsapi\\controllers\\medicalresultcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1DBAE502-9E55-4D1A-8B93-2E2299604BF7}|AppointmentsAPI\\AppointmentsAPI.csproj|solutionrelative:appointmentsapi\\controllers\\medicalresultcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1DBAE502-9E55-4D1A-8B93-2E2299604BF7}|AppointmentsAPI\\AppointmentsAPI.csproj|d:\\dacn2025\\appointmentsapi\\appointmentsapi\\mode\\profilecreaterequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1DBAE502-9E55-4D1A-8B93-2E2299604BF7}|AppointmentsAPI\\AppointmentsAPI.csproj|solutionrelative:appointmentsapi\\mode\\profilecreaterequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1DBAE502-9E55-4D1A-8B93-2E2299604BF7}|AppointmentsAPI\\AppointmentsAPI.csproj|d:\\dacn2025\\appointmentsapi\\appointmentsapi\\mode\\paymentrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1DBAE502-9E55-4D1A-8B93-2E2299604BF7}|AppointmentsAPI\\AppointmentsAPI.csproj|solutionrelative:appointmentsapi\\mode\\paymentrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1DBAE502-9E55-4D1A-8B93-2E2299604BF7}|AppointmentsAPI\\AppointmentsAPI.csproj|d:\\dacn2025\\appointmentsapi\\appointmentsapi\\controllers\\profilescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1DBAE502-9E55-4D1A-8B93-2E2299604BF7}|AppointmentsAPI\\AppointmentsAPI.csproj|solutionrelative:appointmentsapi\\controllers\\profilescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1DBAE502-9E55-4D1A-8B93-2E2299604BF7}|AppointmentsAPI\\AppointmentsAPI.csproj|d:\\dacn2025\\appointmentsapi\\appointmentsapi\\mode\\bookingrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1DBAE502-9E55-4D1A-8B93-2E2299604BF7}|AppointmentsAPI\\AppointmentsAPI.csproj|solutionrelative:appointmentsapi\\mode\\bookingrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1DBAE502-9E55-4D1A-8B93-2E2299604BF7}|AppointmentsAPI\\AppointmentsAPI.csproj|d:\\dacn2025\\appointmentsapi\\appointmentsapi\\controllers\\bookingcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1DBAE502-9E55-4D1A-8B93-2E2299604BF7}|AppointmentsAPI\\AppointmentsAPI.csproj|solutionrelative:appointmentsapi\\controllers\\bookingcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1DBAE502-9E55-4D1A-8B93-2E2299604BF7}|AppointmentsAPI\\AppointmentsAPI.csproj|d:\\dacn2025\\appointmentsapi\\appointmentsapi\\controllers\\paymentscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1DBAE502-9E55-4D1A-8B93-2E2299604BF7}|AppointmentsAPI\\AppointmentsAPI.csproj|solutionrelative:appointmentsapi\\controllers\\paymentscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1DBAE502-9E55-4D1A-8B93-2E2299604BF7}|AppointmentsAPI\\AppointmentsAPI.csproj|d:\\dacn2025\\appointmentsapi\\appointmentsapi\\controllers\\schedulescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1DBAE502-9E55-4D1A-8B93-2E2299604BF7}|AppointmentsAPI\\AppointmentsAPI.csproj|solutionrelative:appointmentsapi\\controllers\\schedulescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1DBAE502-9E55-4D1A-8B93-2E2299604BF7}|AppointmentsAPI\\AppointmentsAPI.csproj|d:\\dacn2025\\appointmentsapi\\appointmentsapi\\data\\database.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1DBAE502-9E55-4D1A-8B93-2E2299604BF7}|AppointmentsAPI\\AppointmentsAPI.csproj|solutionrelative:appointmentsapi\\data\\database.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1DBAE502-9E55-4D1A-8B93-2E2299604BF7}|AppointmentsAPI\\AppointmentsAPI.csproj|d:\\dacn2025\\appointmentsapi\\appointmentsapi\\controllers\\departmentcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1DBAE502-9E55-4D1A-8B93-2E2299604BF7}|AppointmentsAPI\\AppointmentsAPI.csproj|solutionrelative:appointmentsapi\\controllers\\departmentcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1DBAE502-9E55-4D1A-8B93-2E2299604BF7}|AppointmentsAPI\\AppointmentsAPI.csproj|d:\\dacn2025\\appointmentsapi\\appointmentsapi\\appointmentsapi.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{1DBAE502-9E55-4D1A-8B93-2E2299604BF7}|AppointmentsAPI\\AppointmentsAPI.csproj|solutionrelative:appointmentsapi\\appointmentsapi.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 3,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\DACN2025\\AppointmentsAPI\\AppointmentsAPI\\Program.cs",
+              "RelativeDocumentMoniker": "AppointmentsAPI\\Program.cs",
+              "ToolTip": "D:\\DACN2025\\AppointmentsAPI\\AppointmentsAPI\\Program.cs",
+              "RelativeToolTip": "AppointmentsAPI\\Program.cs",
+              "ViewState": "AgIAAD4AAAAAAAAAAAAAwEEAAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-04T02:26:11.876Z",
+              "IsPinned": true
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "EmailService.cs",
+              "DocumentMoniker": "D:\\DACN2025\\AppointmentsAPI\\AppointmentsAPI\\Services\\EmailService.cs",
+              "RelativeDocumentMoniker": "AppointmentsAPI\\Services\\EmailService.cs",
+              "ToolTip": "D:\\DACN2025\\AppointmentsAPI\\AppointmentsAPI\\Services\\EmailService.cs",
+              "RelativeToolTip": "AppointmentsAPI\\Services\\EmailService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAAzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-16T17:09:26.784Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "LoginRequest.cs",
+              "DocumentMoniker": "D:\\DACN2025\\AppointmentsAPI\\AppointmentsAPI\\Mode\\LoginRequest.cs",
+              "RelativeDocumentMoniker": "AppointmentsAPI\\Mode\\LoginRequest.cs",
+              "ToolTip": "D:\\DACN2025\\AppointmentsAPI\\AppointmentsAPI\\Mode\\LoginRequest.cs",
+              "RelativeToolTip": "AppointmentsAPI\\Mode\\LoginRequest.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-12T12:35:50.677Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "UserController.cs",
+              "DocumentMoniker": "D:\\DACN2025\\AppointmentsAPI\\AppointmentsAPI\\Controllers\\UserController.cs",
+              "RelativeDocumentMoniker": "AppointmentsAPI\\Controllers\\UserController.cs",
+              "ToolTip": "D:\\DACN2025\\AppointmentsAPI\\AppointmentsAPI\\Controllers\\UserController.cs",
+              "RelativeToolTip": "AppointmentsAPI\\Controllers\\UserController.cs",
+              "ViewState": "AgIAALUBAAAAAAAAAAAuwMABAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-12T11:24:19.456Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\DACN2025\\AppointmentsAPI\\AppointmentsAPI\\appsettings.json",
+              "RelativeDocumentMoniker": "AppointmentsAPI\\appsettings.json",
+              "ToolTip": "D:\\DACN2025\\AppointmentsAPI\\AppointmentsAPI\\appsettings.json",
+              "RelativeToolTip": "AppointmentsAPI\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-11-13T04:30:31.807Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "HealthRecordsController.cs",
+              "DocumentMoniker": "D:\\DACN2025\\AppointmentsAPI\\AppointmentsAPI\\Controllers\\HealthRecordsController.cs",
+              "RelativeDocumentMoniker": "AppointmentsAPI\\Controllers\\HealthRecordsController.cs",
+              "ToolTip": "D:\\DACN2025\\AppointmentsAPI\\AppointmentsAPI\\Controllers\\HealthRecordsController.cs",
+              "RelativeToolTip": "AppointmentsAPI\\Controllers\\HealthRecordsController.cs",
+              "ViewState": "AgIAAIEAAAAAAAAAAAAwwKAAAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-15T17:16:26.079Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "VerifyPasswordRequest.cs",
+              "DocumentMoniker": "D:\\DACN2025\\AppointmentsAPI\\AppointmentsAPI\\Mode\\VerifyPasswordRequest.cs",
+              "RelativeDocumentMoniker": "AppointmentsAPI\\Mode\\VerifyPasswordRequest.cs",
+              "ToolTip": "D:\\DACN2025\\AppointmentsAPI\\AppointmentsAPI\\Mode\\VerifyPasswordRequest.cs",
+              "RelativeToolTip": "AppointmentsAPI\\Mode\\VerifyPasswordRequest.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-16T16:57:53.202Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "SendOtpRequest.cs",
+              "DocumentMoniker": "D:\\DACN2025\\AppointmentsAPI\\AppointmentsAPI\\Mode\\SendOtpRequest.cs",
+              "RelativeDocumentMoniker": "AppointmentsAPI\\Mode\\SendOtpRequest.cs",
+              "ToolTip": "D:\\DACN2025\\AppointmentsAPI\\AppointmentsAPI\\Mode\\SendOtpRequest.cs",
+              "RelativeToolTip": "AppointmentsAPI\\Mode\\SendOtpRequest.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-16T16:58:20.55Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "VerifyOtpRequest.cs",
+              "DocumentMoniker": "D:\\DACN2025\\AppointmentsAPI\\AppointmentsAPI\\Mode\\VerifyOtpRequest.cs",
+              "RelativeDocumentMoniker": "AppointmentsAPI\\Mode\\VerifyOtpRequest.cs",
+              "ToolTip": "D:\\DACN2025\\AppointmentsAPI\\AppointmentsAPI\\Mode\\VerifyOtpRequest.cs",
+              "RelativeToolTip": "AppointmentsAPI\\Mode\\VerifyOtpRequest.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-16T16:58:50.569Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "ChangePasswordRequest.cs",
+              "DocumentMoniker": "D:\\DACN2025\\AppointmentsAPI\\AppointmentsAPI\\Mode\\ChangePasswordRequest.cs",
+              "RelativeDocumentMoniker": "AppointmentsAPI\\Mode\\ChangePasswordRequest.cs",
+              "ToolTip": "D:\\DACN2025\\AppointmentsAPI\\AppointmentsAPI\\Mode\\ChangePasswordRequest.cs",
+              "RelativeToolTip": "AppointmentsAPI\\Mode\\ChangePasswordRequest.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-16T16:59:18.996Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "ProfileCreateRequest.cs",
+              "DocumentMoniker": "D:\\DACN2025\\AppointmentsAPI\\AppointmentsAPI\\Mode\\ProfileCreateRequest.cs",
+              "RelativeDocumentMoniker": "AppointmentsAPI\\Mode\\ProfileCreateRequest.cs",
+              "ToolTip": "D:\\DACN2025\\AppointmentsAPI\\AppointmentsAPI\\Mode\\ProfileCreateRequest.cs",
+              "RelativeToolTip": "AppointmentsAPI\\Mode\\ProfileCreateRequest.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAsAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-13T06:53:46.726Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "PaymentsController.cs",
+              "DocumentMoniker": "D:\\DACN2025\\AppointmentsAPI\\AppointmentsAPI\\Controllers\\PaymentsController.cs",
+              "RelativeDocumentMoniker": "AppointmentsAPI\\Controllers\\PaymentsController.cs",
+              "ToolTip": "D:\\DACN2025\\AppointmentsAPI\\AppointmentsAPI\\Controllers\\PaymentsController.cs",
+              "RelativeToolTip": "AppointmentsAPI\\Controllers\\PaymentsController.cs",
+              "ViewState": "AgIAADoAAAAAAAAAAAAIwHwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-14T04:40:08.909Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "RegisterRequest.cs",
+              "DocumentMoniker": "D:\\DACN2025\\AppointmentsAPI\\AppointmentsAPI\\Mode\\RegisterRequest.cs",
+              "RelativeDocumentMoniker": "AppointmentsAPI\\Mode\\RegisterRequest.cs",
+              "ToolTip": "D:\\DACN2025\\AppointmentsAPI\\AppointmentsAPI\\Mode\\RegisterRequest.cs",
+              "RelativeToolTip": "AppointmentsAPI\\Mode\\RegisterRequest.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAuwAgAAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-12T12:11:10.253Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "PaymentRequest.cs",
+              "DocumentMoniker": "D:\\DACN2025\\AppointmentsAPI\\AppointmentsAPI\\Mode\\PaymentRequest.cs",
+              "RelativeDocumentMoniker": "AppointmentsAPI\\Mode\\PaymentRequest.cs",
+              "ToolTip": "D:\\DACN2025\\AppointmentsAPI\\AppointmentsAPI\\Mode\\PaymentRequest.cs",
+              "RelativeToolTip": "AppointmentsAPI\\Mode\\PaymentRequest.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAyAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-14T06:59:35.564Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "VisitRecord.cs",
+              "DocumentMoniker": "D:\\DACN2025\\AppointmentsAPI\\AppointmentsAPI\\Mode\\VisitRecord.cs",
+              "RelativeDocumentMoniker": "AppointmentsAPI\\Mode\\VisitRecord.cs",
+              "ToolTip": "D:\\DACN2025\\AppointmentsAPI\\AppointmentsAPI\\Mode\\VisitRecord.cs",
+              "RelativeToolTip": "AppointmentsAPI\\Mode\\VisitRecord.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-16T11:54:26.699Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "MedicalResultController.cs",
+              "DocumentMoniker": "D:\\DACN2025\\AppointmentsAPI\\AppointmentsAPI\\Controllers\\MedicalResultController.cs",
+              "RelativeDocumentMoniker": "AppointmentsAPI\\Controllers\\MedicalResultController.cs",
+              "ToolTip": "D:\\DACN2025\\AppointmentsAPI\\AppointmentsAPI\\Controllers\\MedicalResultController.cs",
+              "RelativeToolTip": "AppointmentsAPI\\Controllers\\MedicalResultController.cs",
+              "ViewState": "AgIAAFkAAAAAAAAAAAAzwHAAAAA7AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-14T07:20:27.107Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "BookingController.cs",
+              "DocumentMoniker": "D:\\DACN2025\\AppointmentsAPI\\AppointmentsAPI\\Controllers\\BookingController.cs",
+              "RelativeDocumentMoniker": "AppointmentsAPI\\Controllers\\BookingController.cs",
+              "ToolTip": "D:\\DACN2025\\AppointmentsAPI\\AppointmentsAPI\\Controllers\\BookingController.cs",
+              "RelativeToolTip": "AppointmentsAPI\\Controllers\\BookingController.cs",
+              "ViewState": "AgIAABgBAAAAAAAAAAAywD8BAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-13T12:50:18.809Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "ProfilesController.cs",
+              "DocumentMoniker": "D:\\DACN2025\\AppointmentsAPI\\AppointmentsAPI\\Controllers\\ProfilesController.cs",
+              "RelativeDocumentMoniker": "AppointmentsAPI\\Controllers\\ProfilesController.cs",
+              "ToolTip": "D:\\DACN2025\\AppointmentsAPI\\AppointmentsAPI\\Controllers\\ProfilesController.cs",
+              "RelativeToolTip": "AppointmentsAPI\\Controllers\\ProfilesController.cs",
+              "ViewState": "AgIAAEQAAAAAAAAAAAAowE8AAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-13T05:14:07.552Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "BookingRequest.cs",
+              "DocumentMoniker": "D:\\DACN2025\\AppointmentsAPI\\AppointmentsAPI\\Mode\\BookingRequest.cs",
+              "RelativeDocumentMoniker": "AppointmentsAPI\\Mode\\BookingRequest.cs",
+              "ToolTip": "D:\\DACN2025\\AppointmentsAPI\\AppointmentsAPI\\Mode\\BookingRequest.cs",
+              "RelativeToolTip": "AppointmentsAPI\\Mode\\BookingRequest.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAADwvwoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-14T09:52:10.596Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "DepartmentController.cs",
+              "DocumentMoniker": "D:\\DACN2025\\AppointmentsAPI\\AppointmentsAPI\\Controllers\\DepartmentController.cs",
+              "RelativeDocumentMoniker": "AppointmentsAPI\\Controllers\\DepartmentController.cs",
+              "ToolTip": "D:\\DACN2025\\AppointmentsAPI\\AppointmentsAPI\\Controllers\\DepartmentController.cs",
+              "RelativeToolTip": "AppointmentsAPI\\Controllers\\DepartmentController.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAqwDYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-13T10:32:24.941Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "SchedulesController.cs",
+              "DocumentMoniker": "D:\\DACN2025\\AppointmentsAPI\\AppointmentsAPI\\Controllers\\SchedulesController.cs",
+              "RelativeDocumentMoniker": "AppointmentsAPI\\Controllers\\SchedulesController.cs",
+              "ToolTip": "D:\\DACN2025\\AppointmentsAPI\\AppointmentsAPI\\Controllers\\SchedulesController.cs",
+              "RelativeToolTip": "AppointmentsAPI\\Controllers\\SchedulesController.cs",
+              "ViewState": "AgIAAC4AAACAZmZmZmYzwKsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-13T07:23:43.791Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "Database.cs",
+              "DocumentMoniker": "D:\\DACN2025\\AppointmentsAPI\\AppointmentsAPI\\Data\\Database.cs",
+              "RelativeDocumentMoniker": "AppointmentsAPI\\Data\\Database.cs",
+              "ToolTip": "D:\\DACN2025\\AppointmentsAPI\\AppointmentsAPI\\Data\\Database.cs",
+              "RelativeToolTip": "AppointmentsAPI\\Data\\Database.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-14T03:18:04.31Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "AppointmentsAPI.csproj",
+              "DocumentMoniker": "D:\\DACN2025\\AppointmentsAPI\\AppointmentsAPI\\AppointmentsAPI.csproj",
+              "RelativeDocumentMoniker": "AppointmentsAPI\\AppointmentsAPI.csproj",
+              "ToolTip": "D:\\DACN2025\\AppointmentsAPI\\AppointmentsAPI\\AppointmentsAPI.csproj",
+              "RelativeToolTip": "AppointmentsAPI\\AppointmentsAPI.csproj",
+              "ViewState": "AgIAAAcAAACAHhz1hIIzwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2025-11-13T04:18:57.426Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
