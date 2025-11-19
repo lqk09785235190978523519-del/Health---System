@@ -257,6 +257,22 @@
     "ReturnTypes": []
   },
   {
+    "ContainingType": "PrescriptionsController",
+    "Method": "CreatePrescription",
+    "RelativePath": "api/Prescriptions/create",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "AppointmentsAPI.Mode.PrescriptionCreateDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "AppointmentsAPI.Controllers.ProfilesController",
     "Method": "CreateProfile",
     "RelativePath": "api/Profiles",

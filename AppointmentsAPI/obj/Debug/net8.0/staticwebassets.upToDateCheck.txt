@@ -6,3 +6,4 @@ wwwroot\result-images\4ad8507e-0aac-4a98-93fc-1fc25ed40f7e_Screenshot 2025-03-28
 wwwroot\result-images\e2fc27e1-e3a1-4b54-bef3-d7cbcbf21f62_Screenshot 2025-03-28 214917.png
 wwwroot\result-images\a6fc11aa-3d69-46b9-9f48-75b83c867d9a_paypal.png
 wwwroot\result-images\paypal.png
+wwwroot\result-images\fcfe8aad-e5a3-45a0-89c8-b5a9b1a915f4.png

@@ -15,21 +15,17 @@ namespace AppointmentsAPI.Controllers
             _db = db;
         }
 
-        // =======================================================
-        // BASE URL CHO ANDROID (10.0.2.2) + PORT SWAGGER
-        // =======================================================
-        private string GetBaseUrl()
-        {
-            return "http://10.0.2.2:7143";   // cố định cho máy ảo Android
-        }
+        // Base URL cho Android emulator
+        private string GetBaseUrl() => "http://10.0.2.2:7143";
 
         // =======================================================
-        // 1️⃣ GET DANH SÁCH LẦN KHÁM
+        // 1️⃣ GET LIST VISITS
         // =======================================================
         [HttpGet("visits/{profileId}")]
         public IActionResult GetVisits(string profileId)
         {
             var result = new List<object>();
+            string baseUrl = GetBaseUrl();
 
             try
             {
@@ -44,9 +40,12 @@ namespace AppointmentsAPI.Controllers
                         a.DoctorName,
                         a.Room,
                         r.Diagnosis,
-                        r.Prescription,
-                        r.ResultText,
-                        r.ResultImage
+                        r.ResultImage,
+
+                        (SELECT COUNT(*) 
+                         FROM prescriptions p 
+                         WHERE p.AppointmentID = a.AppointmentID) AS PrescriptionCount
+
                     FROM appointments a
                     LEFT JOIN results r ON r.AppointmentID = a.AppointmentID
                     WHERE a.ProfileID = @ProfileID
@@ -57,27 +56,24 @@ namespace AppointmentsAPI.Controllers
 
                 using var reader = cmd.ExecuteReader();
 
-                string baseUrl = GetBaseUrl();
-
                 while (reader.Read())
                 {
                     string img = reader["ResultImage"]?.ToString() ?? "";
-                    List<string> images = new();
+                    List<string> imgs = new();
 
                     if (!string.IsNullOrEmpty(img))
-                        images.Add($"{baseUrl}/result-images/{img}");
+                        imgs.Add($"{baseUrl}/result-images/{img}");
 
                     result.Add(new
                     {
                         AppointmentID = reader["AppointmentID"],
-                        AppointmentDate = reader["AppointmentDate"]?.ToString(),
+                        AppointmentDate = reader["AppointmentDate"],
                         SpecialtyName = reader["SpecialtyName"],
                         DoctorName = reader["DoctorName"],
                         Room = reader["Room"],
                         Diagnosis = reader["Diagnosis"],
-                        Prescription = reader["Prescription"],
-                        ResultText = reader["ResultText"],
-                        ResultImages = images
+                        ResultImages = imgs,
+                        PrescriptionCount = reader["PrescriptionCount"]
                     });
                 }
 
@@ -90,70 +86,104 @@ namespace AppointmentsAPI.Controllers
         }
 
         // =======================================================
-        // 2️⃣ GET CHI TIẾT 1 LẦN KHÁM
+        // 2️⃣ GET VISIT DETAIL (Gồm đơn thuốc đầy đủ)
         // =======================================================
         [HttpGet("visit/{appointmentId}")]
         public IActionResult GetVisitDetail(int appointmentId)
         {
+            string baseUrl = GetBaseUrl();
+
             try
             {
                 using var conn = _db.GetConnection();
                 conn.Open();
 
+                // -------------------------
+                // LẤY THÔNG TIN APPOINTMENT + RESULT
+                // -------------------------
                 string query = @"
                     SELECT 
                         a.*,
                         r.Diagnosis,
-                        r.Prescription,
                         r.ResultText,
                         r.ResultImage
                     FROM appointments a
-                    LEFT JOIN results r ON a.AppointmentID = r.AppointmentID
+                    LEFT JOIN results r ON r.AppointmentID = a.AppointmentID
                     WHERE a.AppointmentID = @AppointmentID";
 
                 using var cmd = new MySqlCommand(query, conn);
                 cmd.Parameters.AddWithValue("@AppointmentID", appointmentId);
 
-                using var reader = cmd.ExecuteReader();
-
-                string baseUrl = GetBaseUrl();
-                List<string> images = new();
-
-                // Tạm giữ dữ liệu chính
                 string? appointmentDate = null;
                 string? specialty = null;
                 string? doctor = null;
                 string? room = null;
                 string? diagnosis = null;
-                string? prescription = null;
                 string? resultText = null;
+                List<string> images = new();
 
-                while (reader.Read())
+                using (var reader = cmd.ExecuteReader())
                 {
-                    appointmentDate ??= reader["AppointmentDate"]?.ToString();
-                    specialty ??= reader["SpecialtyName"]?.ToString();
-                    doctor ??= reader["DoctorName"]?.ToString();
-                    room ??= reader["Room"]?.ToString();
-                    diagnosis ??= reader["Diagnosis"]?.ToString();
-                    prescription ??= reader["Prescription"]?.ToString();
-                    resultText ??= reader["ResultText"]?.ToString();
-
-                    string imgFile = reader["ResultImage"]?.ToString() ?? "";
-
-                    if (!string.IsNullOrWhiteSpace(imgFile))
+                    while (reader.Read())
                     {
-                        string url = $"{baseUrl}/result-images/{imgFile}";
-                        images.Add(url);
+                        appointmentDate = reader["AppointmentDate"]?.ToString();
+                        specialty = reader["SpecialtyName"]?.ToString();
+                        doctor = reader["DoctorName"]?.ToString();
+                        room = reader["Room"]?.ToString();
+                        diagnosis = reader["Diagnosis"]?.ToString();
+                        resultText = reader["ResultText"]?.ToString();
 
-                        Console.WriteLine("ADD IMAGE => " + url);
-                    }
-                    else
-                    {
-                        Console.WriteLine("IMG EMPTY for appointment " + appointmentId);
+                        string img = reader["ResultImage"]?.ToString() ?? "";
+                        if (!string.IsNullOrEmpty(img))
+                            images.Add($"{baseUrl}/result-images/{img}");
                     }
                 }
 
-                // Tạo object sau khi đã có hình đầy đủ
+                // -------------------------
+                // LẤY ĐƠN THUỐC
+                // -------------------------
+                string queryPrescription = @"
+                    SELECT 
+                        p.PrescriptionID,
+                        p.CreatedAt,
+                        i.ItemID,
+                        i.MedicineID,
+                        m.MedicineName,
+                        i.Quantity,
+                        i.UsageTime
+                    FROM prescriptions p
+                    LEFT JOIN prescription_items i ON i.PrescriptionID = p.PrescriptionID
+                    LEFT JOIN medicines m ON m.MedicineID = i.MedicineID
+                    WHERE p.AppointmentID = @AppointmentID";
+
+                using var cmd2 = new MySqlCommand(queryPrescription, conn);
+                cmd2.Parameters.AddWithValue("@AppointmentID", appointmentId);
+
+                List<object> prescriptionItems = new();
+                int? prescriptionId = null;
+                string? createdAt = null;
+
+                using (var reader2 = cmd2.ExecuteReader())
+                {
+                    while (reader2.Read())
+                    {
+                        prescriptionId ??= Convert.ToInt32(reader2["PrescriptionID"]);
+                        createdAt ??= reader2["CreatedAt"]?.ToString();
+
+                        if (reader2["ItemID"] != DBNull.Value)
+                        {
+                            prescriptionItems.Add(new
+                            {
+                                ItemID = reader2["ItemID"],
+                                MedicineID = reader2["MedicineID"],
+                                MedicineName = reader2["MedicineName"],
+                                Quantity = reader2["Quantity"],
+                                UsageTime = reader2["UsageTime"]
+                            });
+                        }
+                    }
+                }
+
                 var data = new
                 {
                     AppointmentID = appointmentId,
@@ -161,10 +191,17 @@ namespace AppointmentsAPI.Controllers
                     SpecialtyName = specialty,
                     DoctorName = doctor,
                     Room = room,
+
                     Diagnosis = diagnosis,
-                    Prescription = prescription,
                     ResultText = resultText,
-                    ResultImages = images
+                    ResultImages = images,
+
+                    Prescription = prescriptionId == null ? null : new
+                    {
+                        PrescriptionID = prescriptionId,
+                        CreatedAt = createdAt,
+                        Items = prescriptionItems
+                    }
                 };
 
                 return Ok(data);

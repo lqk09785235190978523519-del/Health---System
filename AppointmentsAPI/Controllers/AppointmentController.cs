@@ -49,45 +49,27 @@ namespace AppointmentsAPI.Controllers
                     {
                         while (reader.Read())
                         {
+                            int appointmentId = reader.GetInt32("AppointmentID");
                             DateTime appointmentDate = reader.GetDateTime("AppointmentDate");
+
                             DateTime? resultDate = reader["ResultDate"] == DBNull.Value
                                 ? (DateTime?)null
                                 : Convert.ToDateTime(reader["ResultDate"]);
 
-                            // ------------------------------
-                            // TÍNH 4 TRẠNG THÁI TỰ ĐỘNG
-                            // ------------------------------
-                            string status;
-                            if (resultDate != null)
-                            {
-                                status = "Đã trả kết quả";
-                            }
-                            else if (appointmentDate > DateTime.Now)
-                            {
-                                status = "Chưa khám";
-                            }
-                            else if (DateTime.Now > appointmentDate.AddDays(1))
-                            {
-                                status = "Chưa trả kết quả";
-                            }
-                            else
-                            {
-                                status = "Đang khám";
-                            }
+                            // 🔥 TÍNH TRẠNG THÁI CHUẨN
+                            string status = CalculateStatus(appointmentId, appointmentDate);
 
-                            var item = new
+                            appointments.Add(new
                             {
-                                AppointmentID = reader.GetInt32("AppointmentID"),
+                                AppointmentID = appointmentId,
                                 UserID = reader.GetInt32("UserID"),
-                                UserName = reader["UserName"]?.ToString() ?? "",
+                                UserName = reader["UserName"].ToString(),
                                 ScheduleID = reader.GetInt32("ScheduleID"),
                                 AppointmentDate = appointmentDate,
                                 ResultDate = resultDate,
                                 Status = status,
                                 Note = reader["Note"]?.ToString() ?? ""
-                            };
-
-                            appointments.Add(item);
+                            });
                         }
                     }
                 }
@@ -99,7 +81,6 @@ namespace AppointmentsAPI.Controllers
                 return StatusCode(500, $"Lỗi hệ thống: {ex.Message}");
             }
         }
-
         // ============================
         // GET: api/appointments/{id}
         // ============================
@@ -135,37 +116,21 @@ namespace AppointmentsAPI.Controllers
                         {
                             if (reader.Read())
                             {
+                                int appointmentId = reader.GetInt32("AppointmentID");
                                 DateTime appointmentDate = reader.GetDateTime("AppointmentDate");
+
                                 DateTime? resultDate = reader["ResultDate"] == DBNull.Value
                                     ? (DateTime?)null
                                     : Convert.ToDateTime(reader["ResultDate"]);
 
-                                // ------------------------------
-                                // TÍNH 4 TRẠNG THÁI TỰ ĐỘNG
-                                // ------------------------------
-                                string status;
-                                if (resultDate != null)
-                                {
-                                    status = "Đã trả kết quả";
-                                }
-                                else if (appointmentDate > DateTime.Now)
-                                {
-                                    status = "Chưa khám";
-                                }
-                                else if (DateTime.Now > appointmentDate.AddDays(1))
-                                {
-                                    status = "Chưa trả kết quả";
-                                }
-                                else
-                                {
-                                    status = "Đang khám";
-                                }
+                                // 🔥 TÍNH TRẠNG THÁI CHUẨN
+                                string status = CalculateStatus(appointmentId, appointmentDate);
 
                                 appointment = new
                                 {
-                                    AppointmentID = reader.GetInt32("AppointmentID"),
+                                    AppointmentID = appointmentId,
                                     UserID = reader.GetInt32("UserID"),
-                                    UserName = reader["UserName"]?.ToString() ?? "",
+                                    UserName = reader["UserName"].ToString(),
                                     ScheduleID = reader.GetInt32("ScheduleID"),
                                     AppointmentDate = appointmentDate,
                                     ResultDate = resultDate,
@@ -189,7 +154,7 @@ namespace AppointmentsAPI.Controllers
         }
 
         // ============================
-        // POST: Set Result Date (Trả kết quả)
+        // POST: Chỉ set ngày trả kết quả
         // ============================
         [HttpPost("SetResultDate")]
         public IActionResult SetResultDate([FromForm] int AppointmentID, [FromForm] DateTime ResultDate)
@@ -221,6 +186,42 @@ namespace AppointmentsAPI.Controllers
             catch (Exception ex)
             {
                 return StatusCode(500, new { message = "Lỗi khi trả kết quả", error = ex.Message });
+            }
+        }
+
+        // ============================
+        // 🔥 HÀM XÁC ĐỊNH TRẠNG THÁI
+        // ============================
+        private string CalculateStatus(int appointmentId, DateTime appointmentDate)
+        {
+            if (DateTime.Now < appointmentDate)
+                return "Chưa khám";
+
+            if (!HasMedicalResult(appointmentId))
+                return "Chưa trả kết quả";
+
+            return "Đã trả kết quả";
+        }
+
+        // ============================
+        // 🔍 KIỂM TRA CÓ KẾT QUẢ CHƯA?
+        // ============================
+        private bool HasMedicalResult(int appointmentId)
+        {
+            using (var conn = _db.GetConnection())
+            {
+                conn.Open();
+
+                string query = @"SELECT COUNT(*) 
+                                 FROM Results
+                                 WHERE AppointmentID = @id";
+
+                using (var cmd = new MySqlCommand(query, conn))
+                {
+                    cmd.Parameters.AddWithValue("@id", appointmentId);
+                    int count = Convert.ToInt32(cmd.ExecuteScalar());
+                    return count > 0;
+                }
             }
         }
     }
