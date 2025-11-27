@@ -156,6 +156,40 @@ namespace AppointmentsAPI.Controllers
         // ============================
         // POST: Chỉ set ngày trả kết quả
         // ============================
+        //[HttpPost("SetResultDate")]
+        //public IActionResult SetResultDate([FromForm] int AppointmentID, [FromForm] DateTime ResultDate)
+        //{
+        //    try
+        //    {
+        //        using (var conn = _db.GetConnection())
+        //        {
+        //            conn.Open();
+
+        //            string query = @"
+        //                UPDATE appointments 
+        //                SET ResultDate = @ResultDate
+        //                WHERE AppointmentID = @AppointmentID";
+
+        //            using (var cmd = new MySqlCommand(query, conn))
+        //            {
+        //                cmd.Parameters.AddWithValue("@AppointmentID", AppointmentID);
+        //                cmd.Parameters.AddWithValue("@ResultDate", ResultDate);
+
+        //                int rows = cmd.ExecuteNonQuery();
+        //                if (rows > 0)
+        //                    return Ok(new { message = "Trả kết quả thành công!" });
+
+        //                return NotFound(new { message = "Không tìm thấy lịch khám!" });
+        //            }
+        //        }
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        return StatusCode(500, new { message = "Lỗi khi trả kết quả", error = ex.Message });
+        //    }
+        //}
+
+
         [HttpPost("SetResultDate")]
         public IActionResult SetResultDate([FromForm] int AppointmentID, [FromForm] DateTime ResultDate)
         {
@@ -165,22 +199,45 @@ namespace AppointmentsAPI.Controllers
                 {
                     conn.Open();
 
-                    string query = @"
-                        UPDATE appointments 
-                        SET ResultDate = @ResultDate
-                        WHERE AppointmentID = @AppointmentID";
+                    // =============================
+                    // 1) UPDATE appointments
+                    // =============================
+                    string updateAppointment = @"
+                UPDATE appointments 
+                SET ResultDate = @ResultDate,
+                    Status = 'examined'
+                WHERE AppointmentID = @AppointmentID";
 
-                    using (var cmd = new MySqlCommand(query, conn))
+                    using (var cmd = new MySqlCommand(updateAppointment, conn))
                     {
                         cmd.Parameters.AddWithValue("@AppointmentID", AppointmentID);
                         cmd.Parameters.AddWithValue("@ResultDate", ResultDate);
 
                         int rows = cmd.ExecuteNonQuery();
-                        if (rows > 0)
-                            return Ok(new { message = "Trả kết quả thành công!" });
-
-                        return NotFound(new { message = "Không tìm thấy lịch khám!" });
+                        if (rows == 0)
+                            return NotFound(new { message = "Không tìm thấy lịch khám!" });
                     }
+
+                    // =============================
+                    // 2) UPDATE booking
+                    // =============================
+                    string updateBooking = @"
+                UPDATE booking
+                SET Status = 'examined'
+                WHERE AppointmentID = @AppointmentID";
+
+                    using (var cmd2 = new MySqlCommand(updateBooking, conn))
+                    {
+                        cmd2.Parameters.AddWithValue("@AppointmentID", AppointmentID);
+                        cmd2.ExecuteNonQuery();
+                    }
+
+                    return Ok(new
+                    {
+                        message = "Cập nhật trả kết quả & trạng thái thành công!",
+                        appointmentId = AppointmentID,
+                        newStatus = "examined"
+                    });
                 }
             }
             catch (Exception ex)

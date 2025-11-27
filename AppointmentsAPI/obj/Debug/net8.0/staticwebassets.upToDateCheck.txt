@@ -7,3 +7,11 @@ wwwroot\result-images\e2fc27e1-e3a1-4b54-bef3-d7cbcbf21f62_Screenshot 2025-03-28
 wwwroot\result-images\a6fc11aa-3d69-46b9-9f48-75b83c867d9a_paypal.png
 wwwroot\result-images\paypal.png
 wwwroot\result-images\fcfe8aad-e5a3-45a0-89c8-b5a9b1a915f4.png
+wwwroot\result-images\6b28d2eb-0e50-417c-842d-65d909085239.jpg
+wwwroot\result-images\c6336a72-eff9-44bf-98c9-f7c8270cbd8a.gif
+wwwroot\result-images\237d67f2-f500-4e9c-8b04-38ba728cb695.gif
+wwwroot\result-images\e78f3094-96b0-4f30-8848-eae5a60a3bbf.jpg
+wwwroot\uploads\avatars\avatar_1_b142a5f2-565a-4196-ac41-49dec386d756.jpg
+wwwroot\uploads\avatars\avatar_2_181b564c-d995-4ddf-bd68-dbbd41945e30.jpg
+wwwroot\uploads\avatars\avatar_3_283c5dad-7f41-48e0-a16d-5cbfac8df7e3.jpg
+wwwroot\uploads\avatars\avatar_1_c964ac5f-7f09-4c67-b936-9e13cb91d132.jpg

@@ -49,9 +49,9 @@ namespace AppointmentsAPI.Controllers
                 // B) Kiểm tra TimeSlot còn chỗ
                 // ============================================
                 string checkSlot = @"
-                    SELECT CurrentPatients, MaxPatients
-                    FROM doctor_time_slots
-                    WHERE TimeSlotID = @TimeSlotID";
+            SELECT CurrentPatients, MaxPatients
+            FROM doctor_time_slots
+            WHERE TimeSlotID = @TimeSlotID";
 
                 using (var cmdSlot = new MySqlCommand(checkSlot, conn))
                 {
@@ -68,17 +68,17 @@ namespace AppointmentsAPI.Controllers
                 // C) Lấy thông tin bác sĩ + chuyên khoa
                 // ============================================
                 string infoQuery = @"
-                    SELECT d.FullName AS DoctorName,
-                           d.Room,
-                           dp.DepartmentName AS SpecialtyName,
-                           dp.Price,
-                           ts.StartTime,
-                           ts.EndTime
-                    FROM doctor_schedules ds
-                    JOIN doctors d ON d.DoctorID = ds.DoctorID
-                    JOIN departments dp ON dp.DepartmentID = ds.DepartmentID     -- FIX
-                    JOIN doctor_time_slots ts ON ts.TimeSlotID = @TimeSlotID
-                    WHERE ds.ScheduleID = @ScheduleID";
+            SELECT d.FullName AS DoctorName,
+                   d.Room,
+                   dp.DepartmentName AS SpecialtyName,
+                   dp.Price,
+                   ts.StartTime,
+                   ts.EndTime
+            FROM doctor_schedules ds
+            JOIN doctors d ON d.DoctorID = ds.DoctorID
+            JOIN departments dp ON dp.DepartmentID = ds.DepartmentID
+            JOIN doctor_time_slots ts ON ts.TimeSlotID = @TimeSlotID
+            WHERE ds.ScheduleID = @ScheduleID";
 
                 string doctorName = "";
                 string room = "";
@@ -105,15 +105,15 @@ namespace AppointmentsAPI.Controllers
                 }
 
                 // ============================================
-                // D) INSERT Appointment (Status = NotExamined)
+                // D) INSERT Appointment
                 // ============================================
                 string insertApp = @"
-                    INSERT INTO appointments
-                    (UserID, ProfileID, ScheduleID, SpecialtyName, DoctorName, Room,
-                     AppointmentDate, TimeSlotID, Price, Status, Note)
-                    VALUES
-                    (@UserID, @ProfileID, @ScheduleID, @SpecialtyName, @DoctorName, @Room,
-                     @AppointmentDate, @TimeSlotID, @Price, 'NotExamined', @Note)";
+            INSERT INTO appointments
+            (UserID, ProfileID, ScheduleID, SpecialtyName, DoctorName, Room,
+             AppointmentDate, TimeSlotID, Price, Status, Note)
+            VALUES
+            (@UserID, @ProfileID, @ScheduleID, @SpecialtyName, @DoctorName, @Room,
+             @AppointmentDate, @TimeSlotID, @Price, 'NotExamined', @Note)";
 
                 long appointmentId = 0;
 
@@ -135,16 +135,15 @@ namespace AppointmentsAPI.Controllers
                 }
 
                 // ============================================
-                // E) INSERT Booking (Status = unpaid)
+                // E) INSERT Booking
                 // ============================================
                 string insertBooking = @"
-                    INSERT INTO booking
-                        (UserID, ProfileID, ScheduleID, TimeSlotID, BookingDate, Note, Status,
-                        AppointmentID, SpecialtyName, DoctorName, Room, Price, StartTime, EndTime, TransactionID)
-                        VALUES
-                        (@UserID, @ProfileID, @ScheduleID, @TimeSlotID, @BookingDate, @Note, 'unpaid',
-                        @AppointmentID, @SpecialtyName, @DoctorName, @Room, @Price, @StartTime, @EndTime, @TransactionID)";
-
+                INSERT INTO booking
+                    (UserID, ProfileID, ScheduleID, TimeSlotID, BookingDate, Note, Status,
+                    AppointmentID, SpecialtyName, DoctorName, Room, Price, StartTime, EndTime, TransactionID)
+                    VALUES
+                    (@UserID, @ProfileID, @ScheduleID, @TimeSlotID, @BookingDate, @Note, 'unpaid',
+                    @AppointmentID, @SpecialtyName, @DoctorName, @Room, @Price, @StartTime, @EndTime, @TransactionID)";
 
                 long bookingId = 0;
 
@@ -169,11 +168,60 @@ namespace AppointmentsAPI.Controllers
                     bookingId = cmdBooking.LastInsertedId;
                 }
 
+                // ============================================
+                // F) UPDATE CurrentPatients của TimeSlot
+                // ============================================
+                string updateSlot = @"
+            UPDATE doctor_time_slots
+            SET CurrentPatients = CurrentPatients + 1
+            WHERE TimeSlotID = @TimeSlotID";
+
+                using (var cmdUpdate = new MySqlCommand(updateSlot, conn))
+                {
+                    cmdUpdate.Parameters.AddWithValue("@TimeSlotID", req.TimeSlotID);
+                    cmdUpdate.ExecuteNonQuery();
+                }
+
+                // ============================================
+                // G) UPDATE CurrentPatients của Schedule
+                // ============================================
+                string updateSchedule = @"
+            UPDATE doctor_schedules
+            SET CurrentPatients = CurrentPatients + 1
+            WHERE ScheduleID = @ScheduleID";
+
+                using (var cmdUpdate2 = new MySqlCommand(updateSchedule, conn))
+                {
+                    cmdUpdate2.Parameters.AddWithValue("@ScheduleID", req.ScheduleID);
+                    cmdUpdate2.ExecuteNonQuery();
+                }
+
+                // ============================================
+                // H) TÍNH STT KHÁM (DYNAMIC)
+                // ============================================
+                string sttQuery = @"
+            SELECT COUNT(*) 
+            FROM booking
+            WHERE TimeSlotID = @TimeSlotID
+              AND Status != 'cancelled'";
+
+                int stt = 0;
+
+                using (var cmdSTT = new MySqlCommand(sttQuery, conn))
+                {
+                    cmdSTT.Parameters.AddWithValue("@TimeSlotID", req.TimeSlotID);
+                    stt = Convert.ToInt32(cmdSTT.ExecuteScalar());
+                }
+
+                // ============================================
+                // I) TRẢ VỀ KẾT QUẢ
+                // ============================================
                 return Ok(new
                 {
                     success = true,
                     bookingId,
-                    appointmentId
+                    appointmentId,
+                    stt // thêm vào
                 });
             }
             catch (MySqlException ex)
@@ -314,6 +362,321 @@ namespace AppointmentsAPI.Controllers
                 return StatusCode(500, ex.Message);
             }
         }
+
+        // ===============================================
+        // 1️⃣ API LỌC DANH SÁCH PHIẾU ĐĂNG KÝ KHÁM
+        // ===============================================
+        [HttpGet("filter")]
+        public IActionResult FilterBookings(
+    int userId,
+    string status,
+    string? profileId = "all",
+    string? from = null,
+    string? to = null,
+    string sort = "newest"
+)
+        {
+            if (userId <= 0) return BadRequest("UserID không hợp lệ.");
+
+            try
+            {
+                using var conn = _db.GetConnection();
+                conn.Open();
+
+                // =============================
+                // SELECT FULL INFO + PROFILE + STT
+                // =============================
+                string query = @"
+    SELECT 
+        b.BookingID,
+        b.ProfileID,
+
+        -- 🔥 Tạo full name đúng
+        CONCAT(p.LastName, ' ', p.FirstName) AS PatientName,
+
+        b.ScheduleID,
+        b.TimeSlotID,
+        b.BookingDate,
+        b.Note,
+        b.Status,
+        b.AppointmentID,
+        b.SpecialtyName,
+        b.DoctorName,
+        b.Room,
+        b.Price,
+        b.StartTime,
+        b.EndTime,
+        b.CreatedAt,
+
+        -- 🔥 Tính STT theo thứ tự đặt
+        (
+            SELECT COUNT(*) 
+            FROM booking b2
+            WHERE b2.TimeSlotID = b.TimeSlotID
+              AND b2.BookingID <= b.BookingID
+              AND b2.Status != 'cancelled'
+        ) AS STT
+    FROM booking b
+    JOIN patient_profiles p ON p.ProfileID = b.ProfileID
+    WHERE b.UserID = @UserID
+      AND b.Status = @Status
+";
+
+                if (!string.IsNullOrEmpty(profileId) && profileId != "all")
+                    query += " AND b.ProfileID = @ProfileID";
+
+                if (!string.IsNullOrEmpty(from))
+                    query += " AND DATE(b.BookingDate) >= @FromDate";
+
+                if (!string.IsNullOrEmpty(to))
+                    query += " AND DATE(b.BookingDate) <= @ToDate";
+
+                if (sort == "oldest") query += " ORDER BY b.CreatedAt ASC";
+                else query += " ORDER BY b.CreatedAt DESC";
+
+                using var cmd = new MySqlCommand(query, conn);
+                cmd.Parameters.AddWithValue("@UserID", userId);
+                cmd.Parameters.AddWithValue("@Status", status);
+
+                if (!string.IsNullOrEmpty(profileId) && profileId != "all")
+                    cmd.Parameters.AddWithValue("@ProfileID", profileId);
+
+                if (!string.IsNullOrEmpty(from))
+                    cmd.Parameters.AddWithValue("@FromDate", from);
+
+                if (!string.IsNullOrEmpty(to))
+                    cmd.Parameters.AddWithValue("@ToDate", to);
+
+                using var r = cmd.ExecuteReader();
+                var list = new List<object>();
+
+                while (r.Read())
+                {
+                    list.Add(new
+                    {
+                        bookingId = r["BookingID"],
+                        profileId = r["ProfileID"],
+                        fullName = r["PatientName"],
+                        scheduleId = r["ScheduleID"],
+                        timeSlotId = r["TimeSlotID"],
+
+                        bookingDate = r["BookingDate"].ToString(),
+                        note = r["Note"],
+                        status = r["Status"],
+                        appointmentId = r["AppointmentID"],
+
+                        specialtyName = r["SpecialtyName"],
+                        doctorName = r["DoctorName"],
+                        room = r["Room"],
+                        price = r["Price"],
+                        startTime = r["StartTime"],
+                        endTime = r["EndTime"],
+                        createdAt = r["CreatedAt"],
+
+                        stt = r["STT"],   // ⭐ VERY IMPORTANT
+                    });
+                }
+
+                return Ok(list);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, ex.Message);
+            }
+        }
+
+        [HttpPost("cancel/{bookingId}")]
+        public IActionResult CancelBooking(int bookingId)
+        {
+            try
+            {
+                using var conn = _db.GetConnection();
+                conn.Open();
+
+                // 1. Lấy Booking
+                string query = @"SELECT BookingID, AppointmentID, UserID, Price, BookingDate
+                         FROM booking WHERE BookingID = @BookingID LIMIT 1";
+
+                BookingModel booking = null;
+
+                using (var cmd = new MySqlCommand(query, conn))
+                {
+                    cmd.Parameters.AddWithValue("@BookingID", bookingId);
+                    using var r = cmd.ExecuteReader();
+
+                    if (!r.Read()) return NotFound("Không tìm thấy phiếu.");
+
+                    booking = new BookingModel
+                    {
+                        BookingID = bookingId,
+                        AppointmentID = Convert.ToInt32(r["AppointmentID"]),
+                        UserID = Convert.ToInt32(r["UserID"]),
+                        Price = Convert.ToInt32(r["Price"]),
+                        BookingDate = DateTime.Parse(r["BookingDate"].ToString()!)
+                    };
+                }
+
+                // 2. Kiểm tra thời gian hủy
+                TimeSpan diff = booking.BookingDate - DateTime.Now;
+                double hours = diff.TotalHours;
+
+                decimal refundRate = 0;
+
+                if (hours >= 24) refundRate = 0.5m;
+                else if (hours >= 12) refundRate = 0.3m;
+                else return BadRequest("Không thể hủy lịch trong vòng 12 giờ.");
+
+                decimal refundAmount = booking.Price * refundRate;
+
+                // 3. Cập nhật trạng thái booking
+                string updateBooking =
+                    "UPDATE booking SET Status = 'cancelled' WHERE BookingID = @BookingID";
+
+                using (var cmd2 = new MySqlCommand(updateBooking, conn))
+                {
+                    cmd2.Parameters.AddWithValue("@BookingID", bookingId);
+                    cmd2.ExecuteNonQuery();
+                }
+
+                // 4. Cập nhật Appointment
+                string updateApp =
+                    "UPDATE appointments SET Status = 'Cancelled' WHERE AppointmentID = @AppointmentID";
+
+                using (var cmd3 = new MySqlCommand(updateApp, conn))
+                {
+                    cmd3.Parameters.AddWithValue("@AppointmentID", booking.AppointmentID);
+                    cmd3.ExecuteNonQuery();
+                }
+
+                // 5. Insert Refund
+                string insertRefund = @"
+            INSERT INTO refunds 
+            (BookingID, AppointmentID, UserID, RefundAmount, RefundRate, RefundDate)
+            VALUES
+            (@BookingID, @AppointmentID, @UserID, @RefundAmount, @RefundRate, NOW())";
+
+                using (var cmd4 = new MySqlCommand(insertRefund, conn))
+                {
+                    cmd4.Parameters.AddWithValue("@BookingID", bookingId);
+                    cmd4.Parameters.AddWithValue("@AppointmentID", booking.AppointmentID);
+                    cmd4.Parameters.AddWithValue("@UserID", booking.UserID);
+                    cmd4.Parameters.AddWithValue("@RefundAmount", refundAmount);
+                    cmd4.Parameters.AddWithValue("@RefundRate", refundRate);
+                    cmd4.ExecuteNonQuery();
+                }
+
+                return Ok(new
+                {
+                    success = true,
+                    refundAmount,
+                    refundRate
+                });
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, ex.Message);
+            }
+        }
+
+        [HttpGet("list-by-status")]
+        public IActionResult GetBookingByStatus(int userId, string status)
+        {
+            if (userId <= 0) return BadRequest("UserID không hợp lệ.");
+
+            try
+            {
+                using var conn = _db.GetConnection();
+                conn.Open();
+
+                string query = @"
+            SELECT 
+                b.BookingID,
+                b.ProfileID,
+                b.ScheduleID,
+                b.TimeSlotID,
+                b.BookingDate,
+                b.Note,
+                b.Status,
+                b.AppointmentID,
+                b.SpecialtyName,
+                b.DoctorName,
+                b.Room,
+                b.Price,
+                b.StartTime,
+                b.EndTime,
+                b.CreatedAt
+            FROM booking b
+            WHERE b.UserID = @UserID 
+              AND b.Status = @Status
+            ORDER BY b.CreatedAt DESC";
+
+                using var cmd = new MySqlCommand(query, conn);
+                cmd.Parameters.AddWithValue("@UserID", userId);
+                cmd.Parameters.AddWithValue("@Status", status);
+
+                using var reader = cmd.ExecuteReader();
+
+                var list = new List<object>();
+                while (reader.Read())
+                {
+                    list.Add(new
+                    {
+                        BookingID = reader["BookingID"],
+                        ProfileID = reader["ProfileID"],
+                        ScheduleID = reader["ScheduleID"],
+                        TimeSlotID = reader["TimeSlotID"],
+                        BookingDate = reader["BookingDate"].ToString(),
+                        Note = reader["Note"],
+                        Status = reader["Status"],
+                        AppointmentID = reader["AppointmentID"],
+                        SpecialtyName = reader["SpecialtyName"],
+                        DoctorName = reader["DoctorName"],
+                        Room = reader["Room"],
+                        Price = reader["Price"],
+                        StartTime = reader["StartTime"],
+                        EndTime = reader["EndTime"],
+                        CreatedAt = reader["CreatedAt"]
+                    });
+                }
+
+                return Ok(list);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, ex.Message);
+            }
+        }
+
+
+        [HttpGet("profiles/{userId}")]
+public IActionResult GetProfiles(int userId)
+{
+    using var conn = _db.GetConnection();
+    conn.Open();
+
+            string q = @"
+    SELECT 
+        ProfileID,
+        CONCAT(LastName, ' ', FirstName) AS FullName
+    FROM patient_profiles 
+    WHERE UserID = @UserID";
+            using var cmd = new MySqlCommand(q, conn);
+    cmd.Parameters.AddWithValue("@UserID", userId);
+
+    var list = new List<object>();
+    using var r = cmd.ExecuteReader();
+    while (r.Read())
+    {
+        list.Add(new
+        {
+            ProfileID = r["ProfileID"],
+            FullName = r["FullName"]
+        });
+    }
+
+    return Ok(list);
+}
+
 
     }
 }

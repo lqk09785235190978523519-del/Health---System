@@ -85,12 +85,9 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 // ============================
-// SERVE STATIC FILES (UPLOADS)
-// ============================
-// ============================
 // SERVE STATIC FILES (wwwroot/result-images)
 // ============================
-app.UseStaticFiles(); // serve wwwroot mặc định
+app.UseStaticFiles();
 
 var resultImagesPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "result-images");
 
@@ -104,6 +101,24 @@ app.UseStaticFiles(new StaticFileOptions
     FileProvider = new PhysicalFileProvider(resultImagesPath),
     RequestPath = "/result-images"
 });
+
+// ============================
+// SERVE STATIC FILES (wwwroot/uploads/avatars)
+// ============================
+var avatarPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "uploads", "avatars");
+
+if (!Directory.Exists(avatarPath))
+{
+    Directory.CreateDirectory(avatarPath);
+}
+
+app.UseStaticFiles(new StaticFileOptions
+{
+    FileProvider = new PhysicalFileProvider(avatarPath),
+    RequestPath = "/uploads/avatars"
+});
+
+
 
 app.MapControllers();
 

@@ -19,12 +19,18 @@ namespace AppointmentsAPI.Controllers
         private readonly IConfiguration _config;
         private readonly EmailService _emailService;
 
+        // Base URL cho Android Emulator
+        private string GetBaseUrl() => "http://10.0.2.2:7143";
+
+
         public UsersController(Database db, IConfiguration config, EmailService emailService)
         {
             _db = db;
             _config = config;
             _emailService = emailService;
         }
+
+
 
         // ================================
         // GET: api/Users/list
@@ -441,6 +447,72 @@ namespace AppointmentsAPI.Controllers
                 cmd.ExecuteNonQuery();
 
                 return Ok(new { success = true, message = "Đổi mật khẩu thành công!" });
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { success = false, error = ex.Message });
+            }
+        }
+
+        // =============================================
+        //  POST: api/Users/upload-avatar/{userId}
+        // =============================================
+        [HttpPost("upload-avatar/{userId}")]
+        public async Task<IActionResult> UploadAvatar(int userId, IFormFile file)
+        {
+            if (file == null || file.Length == 0)
+                return BadRequest(new { success = false, message = "File không hợp lệ!" });
+
+            try
+            {
+                using var conn = _db.GetConnection();
+                conn.Open();
+
+                // Check user
+                string checkSql = "SELECT COUNT(*) FROM users WHERE UserID = @UserID";
+                using (var cmd = new MySqlCommand(checkSql, conn))
+                {
+                    cmd.Parameters.AddWithValue("@UserID", userId);
+                    long exists = (long)(cmd.ExecuteScalar() ?? 0);
+                    if (exists == 0)
+                        return NotFound(new { success = false, message = "User không tồn tại!" });
+                }
+
+                // Tạo folder upload
+                string folderPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "uploads", "avatars");
+                if (!Directory.Exists(folderPath))
+                    Directory.CreateDirectory(folderPath);
+
+                // Tạo tên file
+                string ext = Path.GetExtension(file.FileName);
+                string fileName = $"avatar_{userId}_{Guid.NewGuid()}{ext}";
+                string fullPath = Path.Combine(folderPath, fileName);
+
+                // Lưu file
+                using (var stream = new FileStream(fullPath, FileMode.Create))
+                {
+                    await file.CopyToAsync(stream);
+                }
+
+                // Cập nhật DB
+                string updateSql = "UPDATE users SET Avatar=@Avatar WHERE UserID=@UserID";
+                using (var cmd = new MySqlCommand(updateSql, conn))
+                {
+                    cmd.Parameters.AddWithValue("@UserID", userId);
+                    cmd.Parameters.AddWithValue("@Avatar", fileName);
+                    cmd.ExecuteNonQuery();
+                }
+
+                // Base URL đúng cho Android Emulator
+                string baseUrl = GetBaseUrl();
+                string avatarUrl = $"{baseUrl}/uploads/avatars/{fileName}";
+
+                return Ok(new
+                {
+                    success = true,
+                    message = "Upload avatar thành công!",
+                    avatar = avatarUrl
+                });
             }
             catch (Exception ex)
             {
