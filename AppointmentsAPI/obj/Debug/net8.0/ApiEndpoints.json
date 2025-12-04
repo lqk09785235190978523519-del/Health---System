@@ -685,6 +685,91 @@
     "ReturnTypes": []
   },
   {
+    "ContainingType": "AppointmentsAPI.Controllers.WeightRecordController",
+    "Method": "Add",
+    "RelativePath": "api/weight/add",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "wr",
+        "Type": "AppointmentsAPI.Mode.WeightRecord",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "AppointmentsAPI.Controllers.WeightRecordController",
+    "Method": "Delete",
+    "RelativePath": "api/weight/delete/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "AppointmentsAPI.Controllers.WeightRecordController",
+    "Method": "GetList",
+    "RelativePath": "api/weight/list/{profileId}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "profileId",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "AppointmentsAPI.Controllers.WeightRecordController",
+    "Method": "GetStats",
+    "RelativePath": "api/weight/stats/{profileId}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "profileId",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "AppointmentsAPI.Controllers.WeightRecordController",
+    "Method": "Update",
+    "RelativePath": "api/weight/update/{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "wr",
+        "Type": "AppointmentsAPI.Mode.WeightRecord",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "AppointmentsAPI.Controllers.WeatherForecastController",
     "Method": "Get",
     "RelativePath": "WeatherForecast",
