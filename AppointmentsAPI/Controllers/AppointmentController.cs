@@ -17,11 +17,11 @@ namespace AppointmentsAPI.Controllers
             _db = db;
         }
 
-        // ============================
-        // GET: api/appointments
-        // ============================
-        [HttpGet]
-        public IActionResult GetAll()
+        // ============================================
+        // GET: api/appointments/doctor/{doctorId}
+        // ============================================
+        [HttpGet("doctor/{doctorId}")]
+        public IActionResult GetByDoctor(int doctorId)
         {
             var appointments = new List<object>();
 
@@ -32,44 +32,57 @@ namespace AppointmentsAPI.Controllers
                     conn.Open();
 
                     string query = @"
-                       SELECT 
-                       a.AppointmentID,
-                       a.UserID,
-                       u.FullName AS UserName,
-                       a.ScheduleID,
-                       a.AppointmentDate,
-                       a.ResultDate,
-                       a.Note
-                       FROM appointments a
-                       INNER JOIN users u ON a.UserID = u.UserID
-                       ORDER BY a.AppointmentDate DESC;";
+                        SELECT 
+                            a.AppointmentID,
+                            a.UserID,
+                            a.ProfileID,
+                            pp.FirstName,
+                            pp.LastName,
+                            a.ScheduleID,
+                            a.AppointmentDate,
+                            a.ResultDate,
+                            a.Note,
+                            d.FullName AS DoctorName
+                        FROM appointments a
+                        INNER JOIN doctor_schedules ds ON a.ScheduleID = ds.ScheduleID
+                        INNER JOIN doctors d ON ds.DoctorID = d.DoctorID
+                        INNER JOIN patient_profiles pp ON a.ProfileID = pp.ProfileID
+                        WHERE ds.DoctorID = @doctorId
+                        ORDER BY a.AppointmentDate DESC;
+                    ";
 
                     using (var cmd = new MySqlCommand(query, conn))
-                    using (var reader = cmd.ExecuteReader())
                     {
-                        while (reader.Read())
+                        cmd.Parameters.AddWithValue("@doctorId", doctorId);
+
+                        using (var reader = cmd.ExecuteReader())
                         {
-                            int appointmentId = reader.GetInt32("AppointmentID");
-                            DateTime appointmentDate = reader.GetDateTime("AppointmentDate");
-
-                            DateTime? resultDate = reader["ResultDate"] == DBNull.Value
-                                ? (DateTime?)null
-                                : Convert.ToDateTime(reader["ResultDate"]);
-
-                            // 🔥 TÍNH TRẠNG THÁI CHUẨN
-                            string status = CalculateStatus(appointmentId, appointmentDate);
-
-                            appointments.Add(new
+                            while (reader.Read())
                             {
-                                AppointmentID = appointmentId,
-                                UserID = reader.GetInt32("UserID"),
-                                UserName = reader["UserName"].ToString(),
-                                ScheduleID = reader.GetInt32("ScheduleID"),
-                                AppointmentDate = appointmentDate,
-                                ResultDate = resultDate,
-                                Status = status,
-                                Note = reader["Note"]?.ToString() ?? ""
-                            });
+                                int appointmentId = reader.GetInt32("AppointmentID");
+                                DateTime appointmentDate = reader.GetDateTime("AppointmentDate");
+
+                                DateTime? resultDate = reader["ResultDate"] == DBNull.Value
+                                    ? null
+                                    : Convert.ToDateTime(reader["ResultDate"]);
+
+                                string patientName = $"{reader["LastName"]} {reader["FirstName"]}";
+                                string status = CalculateStatus(appointmentId, appointmentDate);
+
+                                appointments.Add(new
+                                {
+                                    AppointmentID = appointmentId,
+                                    UserID = reader.GetInt32("UserID"),
+                                    ProfileID = reader["ProfileID"].ToString(),
+                                    PatientName = patientName,
+                                    ScheduleID = reader.GetInt32("ScheduleID"),
+                                    AppointmentDate = appointmentDate,
+                                    ResultDate = resultDate,
+                                    Status = status,
+                                    Note = reader["Note"]?.ToString() ?? "",
+                                    DoctorName = reader["DoctorName"].ToString()
+                                });
+                            }
                         }
                     }
                 }
@@ -81,14 +94,13 @@ namespace AppointmentsAPI.Controllers
                 return StatusCode(500, $"Lỗi hệ thống: {ex.Message}");
             }
         }
-        // ============================
+
+        // ============================================
         // GET: api/appointments/{id}
-        // ============================
+        // ============================================
         [HttpGet("{id}")]
         public IActionResult GetById(int id)
         {
-            object appointment = null;
-
             try
             {
                 using (var conn = _db.GetConnection())
@@ -96,17 +108,19 @@ namespace AppointmentsAPI.Controllers
                     conn.Open();
 
                     string query = @"
-                     SELECT 
-                        a.AppointmentID,
-                        a.UserID,
-                        u.FullName AS UserName,
-                        a.ScheduleID,
-                        a.AppointmentDate,
-                        a.ResultDate,
-                        a.Note
-                     FROM appointments a
-                     INNER JOIN users u ON a.UserID = u.UserID
-                     WHERE a.AppointmentID = @id;";
+                        SELECT 
+                            a.AppointmentID,
+                            a.UserID,
+                            a.ProfileID,
+                            pp.FirstName,
+                            pp.LastName,
+                            a.ScheduleID,
+                            a.AppointmentDate,
+                            a.ResultDate,
+                            a.Note
+                        FROM appointments a
+                        INNER JOIN patient_profiles pp ON a.ProfileID = pp.ProfileID
+                        WHERE a.AppointmentID = @id";
 
                     using (var cmd = new MySqlCommand(query, conn))
                     {
@@ -120,32 +134,30 @@ namespace AppointmentsAPI.Controllers
                                 DateTime appointmentDate = reader.GetDateTime("AppointmentDate");
 
                                 DateTime? resultDate = reader["ResultDate"] == DBNull.Value
-                                    ? (DateTime?)null
+                                    ? null
                                     : Convert.ToDateTime(reader["ResultDate"]);
 
-                                // 🔥 TÍNH TRẠNG THÁI CHUẨN
+                                string patientName = $"{reader["LastName"]} {reader["FirstName"]}";
                                 string status = CalculateStatus(appointmentId, appointmentDate);
 
-                                appointment = new
+                                return Ok(new
                                 {
                                     AppointmentID = appointmentId,
                                     UserID = reader.GetInt32("UserID"),
-                                    UserName = reader["UserName"].ToString(),
+                                    ProfileID = reader["ProfileID"].ToString(),
+                                    PatientName = patientName,
                                     ScheduleID = reader.GetInt32("ScheduleID"),
                                     AppointmentDate = appointmentDate,
                                     ResultDate = resultDate,
                                     Status = status,
                                     Note = reader["Note"]?.ToString() ?? ""
-                                };
+                                });
                             }
                         }
                     }
                 }
 
-                if (appointment == null)
-                    return NotFound(new { Message = "Không tìm thấy lịch khám!" });
-
-                return Ok(appointment);
+                return NotFound(new { message = "Không tìm thấy lịch khám!" });
             }
             catch (Exception ex)
             {
@@ -156,40 +168,6 @@ namespace AppointmentsAPI.Controllers
         // ============================
         // POST: Chỉ set ngày trả kết quả
         // ============================
-        //[HttpPost("SetResultDate")]
-        //public IActionResult SetResultDate([FromForm] int AppointmentID, [FromForm] DateTime ResultDate)
-        //{
-        //    try
-        //    {
-        //        using (var conn = _db.GetConnection())
-        //        {
-        //            conn.Open();
-
-        //            string query = @"
-        //                UPDATE appointments 
-        //                SET ResultDate = @ResultDate
-        //                WHERE AppointmentID = @AppointmentID";
-
-        //            using (var cmd = new MySqlCommand(query, conn))
-        //            {
-        //                cmd.Parameters.AddWithValue("@AppointmentID", AppointmentID);
-        //                cmd.Parameters.AddWithValue("@ResultDate", ResultDate);
-
-        //                int rows = cmd.ExecuteNonQuery();
-        //                if (rows > 0)
-        //                    return Ok(new { message = "Trả kết quả thành công!" });
-
-        //                return NotFound(new { message = "Không tìm thấy lịch khám!" });
-        //            }
-        //        }
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        return StatusCode(500, new { message = "Lỗi khi trả kết quả", error = ex.Message });
-        //    }
-        //}
-
-
         [HttpPost("SetResultDate")]
         public IActionResult SetResultDate([FromForm] int AppointmentID, [FromForm] DateTime ResultDate)
         {
@@ -199,13 +177,14 @@ namespace AppointmentsAPI.Controllers
                 {
                     conn.Open();
 
-                    // =============================
-                    // 1) UPDATE appointments
-                    // =============================
+                    // ==============================
+                    // 1️⃣ Cập nhật bảng appointments
+                    // ==============================
                     string updateAppointment = @"
                 UPDATE appointments 
-                SET ResultDate = @ResultDate,
-                    Status = 'examined'
+                SET 
+                    ResultDate = @ResultDate,
+                    Status = 'Examined'
                 WHERE AppointmentID = @AppointmentID";
 
                     using (var cmd = new MySqlCommand(updateAppointment, conn))
@@ -215,16 +194,18 @@ namespace AppointmentsAPI.Controllers
 
                         int rows = cmd.ExecuteNonQuery();
                         if (rows == 0)
-                            return NotFound(new { message = "Không tìm thấy lịch khám!" });
+                            return NotFound(new { success = false, message = "Không tìm thấy lịch khám!" });
                     }
 
-                    // =============================
-                    // 2) UPDATE booking
-                    // =============================
+                    // ==============================
+                    // 2️⃣ Cập nhật bảng booking 
+                    //     (nếu đang paid → chuyển examined)
+                    // ==============================
                     string updateBooking = @"
                 UPDATE booking
                 SET Status = 'examined'
-                WHERE AppointmentID = @AppointmentID";
+                WHERE AppointmentID = @AppointmentID
+                  AND Status = 'paid'";
 
                     using (var cmd2 = new MySqlCommand(updateBooking, conn))
                     {
@@ -234,15 +215,19 @@ namespace AppointmentsAPI.Controllers
 
                     return Ok(new
                     {
-                        message = "Cập nhật trả kết quả & trạng thái thành công!",
-                        appointmentId = AppointmentID,
-                        newStatus = "examined"
+                        success = true,
+                        message = "Đã trả kết quả & cập nhật trạng thái khám!"
                     });
                 }
             }
             catch (Exception ex)
             {
-                return StatusCode(500, new { message = "Lỗi khi trả kết quả", error = ex.Message });
+                return StatusCode(500, new
+                {
+                    success = false,
+                    message = "Lỗi khi trả kết quả",
+                    error = ex.Message
+                });
             }
         }
 
@@ -257,7 +242,7 @@ namespace AppointmentsAPI.Controllers
             if (!HasMedicalResult(appointmentId))
                 return "Chưa trả kết quả";
 
-            return "Đã trả kết quả";
+            return "Đã trả kết quả"; // <-- ĐÃ SỬA 
         }
 
         // ============================

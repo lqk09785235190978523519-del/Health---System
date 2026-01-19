@@ -64,6 +64,7 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 builder.Services.AddSingleton<EmailService>();
+builder.Services.AddScoped<AppointmentsAPI.Services.EmailService>();
 
 var app = builder.Build();
 
@@ -83,6 +84,7 @@ app.UseCors("AllowAll");
 
 app.UseAuthentication();
 app.UseAuthorization();
+
 
 // ============================
 // SERVE STATIC FILES (wwwroot/result-images)

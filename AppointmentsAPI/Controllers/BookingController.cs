@@ -488,93 +488,168 @@ namespace AppointmentsAPI.Controllers
         [HttpPost("cancel/{bookingId}")]
         public IActionResult CancelBooking(int bookingId)
         {
+            if (bookingId <= 0)
+                return BadRequest(new { success = false, message = "BookingID không hợp lệ." });
+
             try
             {
                 using var conn = _db.GetConnection();
                 conn.Open();
 
-                // 1. Lấy Booking
-                string query = @"SELECT BookingID, AppointmentID, UserID, Price, BookingDate
+                // Start transaction
+                using var tran = conn.BeginTransaction();
+
+                // 1) Lấy booking (với dữ liệu thời gian đầy đủ)
+                string query = @"SELECT BookingID, AppointmentID, UserID, Price, BookingDate, StartTime, Status
                          FROM booking WHERE BookingID = @BookingID LIMIT 1";
 
-                BookingModel booking = null;
-
-                using (var cmd = new MySqlCommand(query, conn))
+                using (var cmd = new MySqlCommand(query, conn, tran))
                 {
                     cmd.Parameters.AddWithValue("@BookingID", bookingId);
                     using var r = cmd.ExecuteReader();
 
-                    if (!r.Read()) return NotFound("Không tìm thấy phiếu.");
-
-                    booking = new BookingModel
+                    if (!r.Read())
                     {
-                        BookingID = bookingId,
-                        AppointmentID = Convert.ToInt32(r["AppointmentID"]),
-                        UserID = Convert.ToInt32(r["UserID"]),
-                        Price = Convert.ToInt32(r["Price"]),
-                        BookingDate = DateTime.Parse(r["BookingDate"].ToString()!)
-                    };
+                        r.Close();
+                        tran.Rollback();
+                        return BadRequest(new { success = false, message = "Không tìm thấy phiếu khám." });
+                    }
+
+                    // Check current status
+                    var status = r["Status"]?.ToString() ?? "";
+                    if (status == "cancelled")
+                    {
+                        r.Close();
+                        tran.Rollback();
+                        return BadRequest(new { success = false, message = "Phiếu này đã bị hủy trước đó." });
+                    }
+                    if (status == "examined")
+                    {
+                        r.Close();
+                        tran.Rollback();
+                        return BadRequest(new { success = false, message = "Phiếu đã được khám, không thể hủy." });
+                    }
+
+                    // Build booking date-time: BookingDate + StartTime (if StartTime available)
+                    DateTime bookingDateTime;
+                    var bookingDateStr = r["BookingDate"]?.ToString();
+                    var startTimeObj = r["StartTime"];
+                    if (!string.IsNullOrEmpty(bookingDateStr))
+                    {
+                        DateTime bDate = DateTime.Parse(bookingDateStr);
+
+                        if (startTimeObj != DBNull.Value && startTimeObj != null)
+                        {
+                            // StartTime could be "07:30:00"
+                            TimeSpan ts;
+                            if (TimeSpan.TryParse(startTimeObj.ToString(), out ts))
+                            {
+                                bookingDateTime = bDate.Date + ts;
+                            }
+                            else
+                            {
+                                // fallback: use midnight of booking date
+                                bookingDateTime = bDate.Date;
+                            }
+                        }
+                        else
+                        {
+                            bookingDateTime = bDate.Date;
+                        }
+                    }
+                    else
+                    {
+                        r.Close();
+                        tran.Rollback();
+                        return BadRequest(new { success = false, message = "Dữ liệu ngày khám không hợp lệ." });
+                    }
+
+                    // If bookingDateTime already passed -> cannot cancel
+                    var now = DateTime.Now;
+                    TimeSpan diff = bookingDateTime - now;
+                    double hours = diff.TotalHours;
+
+                    if (hours < 0)
+                    {
+                        r.Close();
+                        tran.Rollback();
+                        return BadRequest(new { success = false, message = "Không thể hủy: giờ khám đã qua." });
+                    }
+
+                    // Parse other fields
+                    int appointmentId = r["AppointmentID"] == DBNull.Value ? 0 : Convert.ToInt32(r["AppointmentID"]);
+                    int userId = r["UserID"] == DBNull.Value ? 0 : Convert.ToInt32(r["UserID"]);
+                    int price = r["Price"] == DBNull.Value ? 0 : Convert.ToInt32(r["Price"]);
+
+                    r.Close();
+
+                    // Decide refund
+                    decimal refundRate = 0m;
+                    if (hours >= 24) refundRate = 0.5m;
+                    else if (hours >= 12) refundRate = 0.3m;
+                    else
+                    {
+                        tran.Rollback();
+                        return BadRequest(new
+                        {
+                            success = false,
+                            message = "Không thể hủy trong vòng 12 giờ trước giờ khám."
+                        });
+                    }
+
+                    decimal refundAmount = Math.Round(price * refundRate, 0);
+
+                    // 2) Update booking status -> cancelled
+                    string updateBooking = "UPDATE booking SET Status = 'cancelled' WHERE BookingID = @BookingID";
+                    using (var cmd2 = new MySqlCommand(updateBooking, conn, tran))
+                    {
+                        cmd2.Parameters.AddWithValue("@BookingID", bookingId);
+                        cmd2.ExecuteNonQuery();
+                    }
+
+                    // 3) Update appointment status -> Cancelled (if appointment exists)
+                    if (appointmentId > 0)
+                    {
+                        string updateApp = "UPDATE appointments SET Status = 'Cancelled' WHERE AppointmentID = @AppointmentID";
+                        using (var cmd3 = new MySqlCommand(updateApp, conn, tran))
+                        {
+                            cmd3.Parameters.AddWithValue("@AppointmentID", appointmentId);
+                            cmd3.ExecuteNonQuery();
+                        }
+                    }
+
+                    // 4) Insert refunds record
+                    string insertRefund = @"
+                INSERT INTO refunds 
+                (BookingID, AppointmentID, UserID, RefundAmount, RefundRate, RefundDate)
+                VALUES
+                (@BookingID, @AppointmentID, @UserID, @RefundAmount, @RefundRate, NOW())";
+
+                    using (var cmd4 = new MySqlCommand(insertRefund, conn, tran))
+                    {
+                        cmd4.Parameters.AddWithValue("@BookingID", bookingId);
+                        cmd4.Parameters.AddWithValue("@AppointmentID", appointmentId);
+                        cmd4.Parameters.AddWithValue("@UserID", userId);
+                        cmd4.Parameters.AddWithValue("@RefundAmount", refundAmount);
+                        cmd4.Parameters.AddWithValue("@RefundRate", refundRate);
+                        cmd4.ExecuteNonQuery();
+                    }
+
+                    // Commit transaction
+                    tran.Commit();
+
+                    return Ok(new
+                    {
+                        success = true,
+                        message = "Hủy lịch thành công.",
+                        refundAmount,
+                        refundRate
+                    });
                 }
-
-                // 2. Kiểm tra thời gian hủy
-                TimeSpan diff = booking.BookingDate - DateTime.Now;
-                double hours = diff.TotalHours;
-
-                decimal refundRate = 0;
-
-                if (hours >= 24) refundRate = 0.5m;
-                else if (hours >= 12) refundRate = 0.3m;
-                else return BadRequest("Không thể hủy lịch trong vòng 12 giờ.");
-
-                decimal refundAmount = booking.Price * refundRate;
-
-                // 3. Cập nhật trạng thái booking
-                string updateBooking =
-                    "UPDATE booking SET Status = 'cancelled' WHERE BookingID = @BookingID";
-
-                using (var cmd2 = new MySqlCommand(updateBooking, conn))
-                {
-                    cmd2.Parameters.AddWithValue("@BookingID", bookingId);
-                    cmd2.ExecuteNonQuery();
-                }
-
-                // 4. Cập nhật Appointment
-                string updateApp =
-                    "UPDATE appointments SET Status = 'Cancelled' WHERE AppointmentID = @AppointmentID";
-
-                using (var cmd3 = new MySqlCommand(updateApp, conn))
-                {
-                    cmd3.Parameters.AddWithValue("@AppointmentID", booking.AppointmentID);
-                    cmd3.ExecuteNonQuery();
-                }
-
-                // 5. Insert Refund
-                string insertRefund = @"
-            INSERT INTO refunds 
-            (BookingID, AppointmentID, UserID, RefundAmount, RefundRate, RefundDate)
-            VALUES
-            (@BookingID, @AppointmentID, @UserID, @RefundAmount, @RefundRate, NOW())";
-
-                using (var cmd4 = new MySqlCommand(insertRefund, conn))
-                {
-                    cmd4.Parameters.AddWithValue("@BookingID", bookingId);
-                    cmd4.Parameters.AddWithValue("@AppointmentID", booking.AppointmentID);
-                    cmd4.Parameters.AddWithValue("@UserID", booking.UserID);
-                    cmd4.Parameters.AddWithValue("@RefundAmount", refundAmount);
-                    cmd4.Parameters.AddWithValue("@RefundRate", refundRate);
-                    cmd4.ExecuteNonQuery();
-                }
-
-                return Ok(new
-                {
-                    success = true,
-                    refundAmount,
-                    refundRate
-                });
             }
             catch (Exception ex)
             {
-                return StatusCode(500, ex.Message);
+                return StatusCode(500, new { success = false, message = "Lỗi hệ thống khi hủy lịch.", error = ex.Message });
             }
         }
 

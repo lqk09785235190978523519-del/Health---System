@@ -15,6 +15,44 @@ namespace AppointmentsAPI.Controllers
         {
             _db = db;
         }
+        [HttpGet("{id}")]
+        public IActionResult GetDoctorById(int id)
+        {
+            try
+            {
+                using var conn = _db.GetConnection();
+                conn.Open();
+
+                string query = @"SELECT DoctorID, FullName, Specialty, Room, Phone, Email 
+                                 FROM doctors
+                                 WHERE DoctorID = @id";
+
+                using var cmd = new MySqlCommand(query, conn);
+                cmd.Parameters.AddWithValue("@id", id);
+
+                using var reader = cmd.ExecuteReader();
+                if (reader.Read())
+                {
+                    var doc = new
+                    {
+                        DoctorID = reader.GetInt32("DoctorID"),
+                        FullName = reader["FullName"].ToString(),
+                        Specialty = reader["Specialty"].ToString(),
+                        Room = reader["Room"].ToString(),
+                        Phone = reader["Phone"].ToString(),
+                        Email = reader["Email"].ToString()
+                    };
+
+                    return Ok(doc);
+                }
+
+                return NotFound("Doctor not found");
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, ex.Message);
+            }
+        }
 
         [HttpGet]
         public IActionResult GetDoctors([FromQuery] int? departmentId = null)
@@ -47,7 +85,6 @@ namespace AppointmentsAPI.Controllers
                         Email = reader["Email"].ToString()
                     });
                 }
-
                 return Ok(list);
             }
             catch (MySqlException ex)

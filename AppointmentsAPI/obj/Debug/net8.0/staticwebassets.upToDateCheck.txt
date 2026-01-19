@@ -15,3 +15,7 @@ wwwroot\uploads\avatars\avatar_1_b142a5f2-565a-4196-ac41-49dec386d756.jpg
 wwwroot\uploads\avatars\avatar_2_181b564c-d995-4ddf-bd68-dbbd41945e30.jpg
 wwwroot\uploads\avatars\avatar_3_283c5dad-7f41-48e0-a16d-5cbfac8df7e3.jpg
 wwwroot\uploads\avatars\avatar_1_c964ac5f-7f09-4c67-b936-9e13cb91d132.jpg
+wwwroot\uploads\avatars\avatar_1_31b21a69-3fa4-42e3-a3fe-4422be13bc79.jpg
+wwwroot\result-images\72f4981d-ec61-4418-b880-79d8e8799a21.jpeg
+wwwroot\result-images\1a049133-1333-4906-9869-3250e82a2416.jpg
+wwwroot\result-images\1a52300a-967e-4c77-a29c-22882b75f2dd.jpg
